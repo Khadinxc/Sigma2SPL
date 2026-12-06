@@ -9,6 +9,6 @@ Tags: attack.privilege-escalation, attack.persistence, attack.stealth, attack.g0
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules-emerging-threats/2014/TA/Turla/proc_creation_win_apt_turla_comrat_may20.yml
 ```
 
-| rex field=CommandLine "(?<CommandLineMatch>net\\s+use\\s+https://docs.live.net)"
+| rex field=CommandLine "(?<CommandLineMatch>(?i)net\\s+use\\s+https://docs.live.net)"
 | eval CommandLineCondition=if(isnotnull(CommandLineMatch), "true", "false")
 | search CommandLine IN ("*tracert -h 10 yahoo.com*", "*.WSqmCons))|iex;*", "*Fr`omBa`se6`4Str`ing*") OR (CommandLine="*@aol.co.uk*" CommandLineCondition="true")

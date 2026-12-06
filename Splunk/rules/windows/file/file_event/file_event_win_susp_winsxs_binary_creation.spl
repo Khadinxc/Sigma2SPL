@@ -8,4 +8,4 @@ MITRE Tactic: Execution
 Tags: attack.execution
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/file/file_event/file_event_win_susp_winsxs_binary_creation.yml
 ```
-TargetFilename="*.exe" TargetFilename="C:\\Windows\\WinSxS\\*" NOT (Image IN ("C:\\Windows\\Systems32\\*", "C:\\Windows\\SysWOW64\\*", "C:\\Windows\\WinSxS\\*"))
+TargetFilename="*.exe" TargetFilename="C:\\Windows\\WinSxS\\*" NOT (Image IN ("C:\\Windows\\System32\\*", "C:\\Windows\\SysWOW64\\*", "C:\\Windows\\WinSxS\\*"))

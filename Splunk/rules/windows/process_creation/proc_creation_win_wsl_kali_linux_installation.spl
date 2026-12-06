@@ -11,4 +11,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_cr
  False Positives:
    - Legitimate installation or usage of Kali Linux WSL by administrators or security teams
 ```
-Image="*\\wsl.exe" OR OriginalFileName="wsl" CommandLine IN ("* --install *", "* -i *") CommandLine="*kali*"
+Image="*\\wsl.exe" OR OriginalFileName="wsl.exe" CommandLine IN ("* --install *", "* -i *") CommandLine="*kali*"

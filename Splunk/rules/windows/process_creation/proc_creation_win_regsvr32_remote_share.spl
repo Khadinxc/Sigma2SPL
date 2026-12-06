@@ -8,4 +8,4 @@ MITRE Tactic: Uncategorized
 Tags: attack.stealth, attack.t1218.010
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_regsvr32_remote_share.yml
 ```
-CommandLine="* \\\\*" Image="*\\regsvr32.exe" OR OriginalFileName="\\REGSVR32.EXE"
+CommandLine="* \\\\*" Image="*\\regsvr32.exe" OR OriginalFileName="REGSVR32.EXE"
