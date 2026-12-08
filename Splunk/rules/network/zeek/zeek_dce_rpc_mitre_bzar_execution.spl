@@ -1,9 +1,12 @@
 ```
-Title: MITRE BZAR Indicators for Execution
+Title: Potentially Suspicious DCE-RPC Calls Indicating Remote Execution
 Author: @neu5ron, SOC Prime
 Date: 2020-03-19
 Level: medium
-Description: Windows DCE-RPC functions which indicate an execution techniques on the remote system. All credit for the Zeek mapping of the suspicious endpoint/operation field goes to MITRE
+Description: Detects potentially suspicious DCE-RPC calls over the network that are indicative of remote execution techniques.
+ This includes task scheduling via the AT scheduler (atsvc) and Task Scheduler service (ITaskSchedulerService),
+ WMI method invocation (IWbemServices), and remote service creation or start via the Service Control Manager (svcctl).
+ These patterns are based on the MITRE BZAR project's Zeek endpoint/operation mappings for ATTACK Execution techniques.
 MITRE Tactic: Privilege Escalation
 Tags: attack.privilege-escalation, attack.persistence, attack.execution, attack.t1047, attack.t1053.002, attack.t1569.002
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/network/zeek/zeek_dce_rpc_mitre_bzar_execution.yml
@@ -11,4 +14,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/network/zeek/zeek_
    - Windows administrator tasks or troubleshooting
    - Windows management scripts or software
 ```
-(endpoint="JobAdd" operation="atsvc") OR (endpoint="svcctl" operation="StartServiceW") OR (endpoint="ITaskSchedulerService" operation="SchRpcEnableTask") OR (endpoint="ITaskSchedulerService" operation="SchRpcRegisterTask") OR (endpoint="ITaskSchedulerService" operation="SchRpcRun") OR (endpoint="IWbemServices" operation="ExecMethod") OR (endpoint="IWbemServices" operation="ExecMethodAsync") OR (endpoint="svcctl" operation="CreateServiceA") OR (endpoint="svcctl" operation="CreateServiceW") OR (endpoint="svcctl" operation="StartServiceA")
+(endpoint="atsvc" operation="JobAdd") OR (endpoint="ITaskSchedulerService" operation IN ("SchRpcEnableTask", "SchRpcRegisterTask", "SchRpcRun")) OR (endpoint="IWbemServices" operation IN ("ExecMethod", "ExecMethodAsync")) OR (endpoint="svcctl" operation IN ("CreateServiceA", "CreateServiceW", "StartServiceA", "StartServiceW"))
