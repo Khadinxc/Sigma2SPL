@@ -11,16 +11,16 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_cr
    - Administrator, hotline ask to user
 ```
 
-| rex field=CommandLine "(?<CommandLineMatch>ipconfig\\s+/all)"
+| rex field=CommandLine "(?<CommandLineMatch>(?i)ipconfig\\s+/all)"
 | eval CommandLineCondition=if(isnotnull(CommandLineMatch), "true", "false")
-| rex field=CommandLine "(?<CommandLineMatch2>netsh\\s+interface show interface)"
+| rex field=CommandLine "(?<CommandLineMatch2>(?i)netsh\\s+interface show interface)"
 | eval CommandLineCondition2=if(isnotnull(CommandLineMatch2), "true", "false")
-| rex field=CommandLine "(?<CommandLineMatch3>arp\\s+-a)"
+| rex field=CommandLine "(?<CommandLineMatch3>(?i)arp\\s+-a)"
 | eval CommandLineCondition3=if(isnotnull(CommandLineMatch3), "true", "false")
-| rex field=CommandLine "(?<CommandLineMatch4>nbtstat\\s+-n)"
+| rex field=CommandLine "(?<CommandLineMatch4>(?i)nbtstat\\s+-n)"
 | eval CommandLineCondition4=if(isnotnull(CommandLineMatch4), "true", "false")
-| rex field=CommandLine "(?<CommandLineMatch5>net\\s+config)"
+| rex field=CommandLine "(?<CommandLineMatch5>(?i)net\\s+config)"
 | eval CommandLineCondition5=if(isnotnull(CommandLineMatch5), "true", "false")
-| rex field=CommandLine "(?<CommandLineMatch6>route\\s+print)"
+| rex field=CommandLine "(?<CommandLineMatch6>(?i)route\\s+print)"
 | eval CommandLineCondition6=if(isnotnull(CommandLineMatch6), "true", "false")
 | search CommandLineCondition="true" OR CommandLineCondition2="true" OR CommandLineCondition3="true" OR CommandLineCondition4="true" OR CommandLineCondition5="true" OR CommandLineCondition6="true"

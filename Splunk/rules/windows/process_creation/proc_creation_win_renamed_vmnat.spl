@@ -8,4 +8,4 @@ MITRE Tactic: Privilege Escalation
 Tags: attack.privilege-escalation, attack.persistence, attack.execution, attack.stealth, attack.t1574.001
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_renamed_vmnat.yml
 ```
-OriginalFileName="vmnat.exe" NOT Image="*vmnat.exe"
+OriginalFileName="vmnat.exe" NOT Image="*\\vmnat.exe"

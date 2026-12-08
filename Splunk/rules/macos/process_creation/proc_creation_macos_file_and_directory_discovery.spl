@@ -13,4 +13,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/macos/process_crea
 
 | rex field=CommandLine "(?<CommandLineMatch>(.){200,})"
 | eval CommandLineCondition=if(isnotnull(CommandLineMatch), "true", "false")
-| search (CommandLineCondition="true" Image="/usr/bin/file") OR Image="/usr/bin/find" OR Image="/usr/bin/mdfind" OR (CommandLine="*-R*" Image="/bin/ls") OR Image="/tree"
+| search (CommandLineCondition="true" Image="/usr/bin/file") OR Image="/usr/bin/find" OR Image="/usr/bin/mdfind" OR (CommandLine="*-R*" Image="/bin/ls") OR Image="*/tree"
