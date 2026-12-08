@@ -10,4 +10,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_crea
  False Positives:
    - Legitimate administration activities
 ```
-CommandLine="*base64 *" CommandLine IN ("*| bash *", "*| sh *", "*|bash *", "*|sh *") OR CommandLine IN ("* |sh", "*| bash", "*| sh", "*|bash")
+CommandLine="*base64 *" CommandLine IN ("*| \"/bin/bash*", "*| \"/bin/sh*", "*| /bin/bash*", "*| /bin/sh*", "*| bash *", "*| sh *", "*|\"/bin/bash*", "*|\"/bin/sh*", "*|/bin/bash*", "*|/bin/sh*", "*|bash *", "*|sh *") OR CommandLine IN ("* |sh", "*| bash", "*| bash\"", "*| sh", "*| sh\"", "*|bash", "*|bash\"", "*|sh\"")

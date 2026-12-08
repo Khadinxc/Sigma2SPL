@@ -10,4 +10,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/network/zeek/zeek_
  False Positives:
    - Normal enterprise SPN requests activity
 ```
-cipher="rc4-hmac" request_type="TGS" NOT service="$*"
+cipher="rc4-hmac" request_type="TGS" NOT service="*$"
