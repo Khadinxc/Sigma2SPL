@@ -8,4 +8,4 @@ MITRE Tactic: Uncategorized
 Tags: attack.stealth, attack.t1218.011
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_cobaltstrike_load_by_rundll32.yml
 ```
-CommandLine="*.dll*" CommandLine IN ("* StartW", "*,StartW") Image="*\\rundll32.exe" OR OriginalFileName="RUNDLL32.EXE" OR CommandLine IN ("*rundll32.exe*", "*rundll32 *")
+CommandLine="*.dll*" CommandLine IN ("* StartW", "* StartW\"", "*,StartW", "*,StartW\"") Image="*\\rundll32.exe" OR OriginalFileName="RUNDLL32.EXE" OR CommandLine IN ("*rundll32.exe*", "*rundll32 *")

@@ -8,4 +8,4 @@ MITRE Tactic: Uncategorized
 Tags: attack.stealth, attack.t1036
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_wuauclt_no_cli_flags_execution.yml
 ```
-CommandLine IN ("*Wuauclt", "*Wuauclt.exe") Image="*\\Wuauclt.exe" OR OriginalFileName="Wuauclt.exe"
+CommandLine IN ("*Wuauclt", "*Wuauclt ", "*Wuauclt\"", "*Wuauclt\" ", "*Wuauclt.exe", "*Wuauclt.exe ", "*Wuauclt.exe\"", "*Wuauclt.exe\" ") Image="*\\Wuauclt.exe" OR OriginalFileName="Wuauclt.exe"

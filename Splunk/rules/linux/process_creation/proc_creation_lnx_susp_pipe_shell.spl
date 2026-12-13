@@ -10,4 +10,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_crea
  False Positives:
    - Legitimate software that uses these patterns
 ```
-CommandLine IN ("sh -c *", "bash -c *") CommandLine IN ("*| bash *", "*| sh *", "*|bash *", "*|sh *") OR CommandLine IN ("*| bash", "*| sh", "*|bash", "* |sh")
+CommandLine IN ("/bin/bash -c *", "/bin/sh -c *", "bash -c *", "sh -c *") CommandLine IN ("*| \"/bin/bash*", "*| \"/bin/sh*", "*| /bin/bash*", "*| /bin/sh*", "*| bash *", "*| sh *", "*|\"/bin/bash*", "*|\"/bin/sh*", "*|/bin/bash*", "*|/bin/sh*", "*|bash *", "*|sh *") OR CommandLine IN ("* |sh", "*| bash", "*| bash\"", "*| sh", "*| sh\"", "*|bash", "*|bash\"", "*|sh\"")
