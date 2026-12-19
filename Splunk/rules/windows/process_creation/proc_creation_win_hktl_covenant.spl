@@ -8,4 +8,4 @@ MITRE Tactic: Execution
 Tags: attack.execution, attack.stealth, attack.t1059.001, attack.t1564.003
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_hktl_covenant.yml
 ```
-(CommandLine IN ("*-Command*", "*-EncodedCommand*") CommandLine="*-Sta*" CommandLine="*-Nop*" CommandLine="*-Window*" CommandLine="*Hidden*") OR CommandLine IN ("*sv o (New-Object IO.MemorySteam);sv d *", "*mshta file.hta*", "*GruntHTTP*", "*-EncodedCommand cwB2ACAAbwAgA*")
+(CommandLine IN ("*-Command*", "*-EncodedCommand*") CommandLine="*-Sta*" CommandLine="*-Nop*" CommandLine="*-Window*" CommandLine="*Hidden*") OR CommandLine IN ("*sv o (New-Object IO.MemoryStream);sv d *", "*mshta file.hta*", "*GruntHTTP*", "*-EncodedCommand cwB2ACAAbwAgA*")
