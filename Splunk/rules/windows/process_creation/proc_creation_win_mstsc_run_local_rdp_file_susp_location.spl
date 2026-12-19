@@ -10,4 +10,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_cr
  False Positives:
    - Likelihood is related to how often the paths are used in the environment
 ```
-CommandLine IN ("*.rdp", "*.rdp\"") Image="*\\mstsc.exe" OR OriginalFileName="mstsc.exe" CommandLine IN ("*:\\Users\\Public\\*", "*:\\Windows\\System32\\spool\\drivers\\color*", "*:\\Windows\\System32\\Tasks_Migrated *", "*:\\Windows\\Tasks\\*", "*:\\Windows\\Temp\\*", "*:\\Windows\\Tracing\\*", "*\\AppData\\Local\\Temp\\*", "*\\Downloads\\*")
+CommandLine IN ("*.rdp", "*.rdp ", "*.rdp\"", "*.rdp\" ") Image="*\\mstsc.exe" OR OriginalFileName="mstsc.exe" CommandLine IN ("*:\\Users\\Public\\*", "*:\\Windows\\System32\\spool\\drivers\\color*", "*:\\Windows\\System32\\Tasks_Migrated *", "*:\\Windows\\Tasks\\*", "*:\\Windows\\Temp\\*", "*:\\Windows\\Tracing\\*", "*\\AppData\\Local\\Temp\\*", "*\\Downloads\\*")

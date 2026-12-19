@@ -8,4 +8,4 @@ MITRE Tactic: Uncategorized
 Tags: attack.stealth, attack.t1218
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/powershell/powershell_script/posh_ps_remotefxvgpudisablement_abuse.yml
 ```
-ScriptBlockText="function Get-VMRemoteFXPhysicalVideoAdapter {*"
+ScriptBlockText="*function Get-VMRemoteFXPhysicalVideoAdapter {*"

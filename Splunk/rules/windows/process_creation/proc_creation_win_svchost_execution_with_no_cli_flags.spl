@@ -1,13 +1,14 @@
 ```
-Title: Suspect Svchost Activity
+Title: Svchost Execution Without CLI Flags
 Author: David Burkett, @signalblur
 Date: 2019-12-28
 Level: high
-Description: It is extremely abnormal for svchost.exe to spawn without any CLI arguments and is normally observed when a malicious process spawns the process and injects code into the process memory space.
+Description: Detects svchost.exe execution where the CommandLine contains no flags after the executable name.
+ Legitimate svchost instances always include service group flags (e.g. "-k NetworkService"), so a
+ CommandLine ending at the executable path is abnormal and may indicate a malicious process spawning
+ svchost for code injection or other malicious activity.
 MITRE Tactic: Privilege Escalation
 Tags: attack.privilege-escalation, attack.stealth, attack.t1055
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_svchost_execution_with_no_cli_flags.yml
- False Positives:
-   - Rpcnet.exe / rpcnetp.exe which is a lojack style software. https://www.blackhat.com/docs/us-14/materials/us-14-Kamlyuk-Kamluk-Computrace-Backdoor-Revisited.pdf
 ```
-CommandLine="*svchost.exe" Image="*\\svchost.exe" NOT (ParentImage IN ("*\\rpcnet.exe", "*\\rpcnetp.exe") OR NOT CommandLine=*)
+CommandLine IN ("*svchost.exe", "*svchost.exe ", "*svchost.exe\"", "*svchost.exe\" ") Image="*\\svchost.exe" NOT ((ParentImage="*\\MsMpEng.exe" ParentImage IN ("C:\\ProgramData\\Microsoft\\Windows Defender\\Platform\\*", "C:\\Program Files\\Windows Defender\\*", "C:\\Program Files (x86)\\Windows Defender\\*")) OR (ParentImage IN ("*\\rpcnet.exe", "*\\rpcnetp.exe") ParentImage IN ("C:\\Windows\\System32\\*", "C:\\Windows\\SysWOW64\\*")))
