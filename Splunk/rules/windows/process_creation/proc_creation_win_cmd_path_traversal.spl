@@ -10,4 +10,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_cr
  False Positives:
    - Java tools are known to produce false-positive when loading libraries
 ```
-ParentCommandLine IN ("*/c*", "*/k*", "*/r*") OR CommandLine IN ("*/c*", "*/k*", "*/r*") ParentImage="*\\cmd.exe" OR Image="*\\cmd.exe" OR OriginalFileName="cmd.exe" ParentCommandLine="/../../" OR CommandLine="*/../../*" NOT CommandLine="*\\Tasktop\\keycloak\\bin\\/../../jre\\bin\\java*"
+ParentCommandLine IN ("*/c*", "*/k*", "*/r*") OR CommandLine IN ("*/c*", "*/k*", "*/r*") ParentImage="*\\cmd.exe" OR Image="*\\cmd.exe" OR OriginalFileName="cmd.exe" ParentCommandLine="*/../../*" OR CommandLine="*/../../*" NOT CommandLine="*\\Tasktop\\keycloak\\bin\\/../../jre\\bin\\java*"

@@ -8,4 +8,4 @@ MITRE Tactic: Uncategorized
 Tags: attack.stealth, attack.t1564.001
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_icacls_deny.yml
 ```
-CommandLine="*/deny*" CommandLine="*S-1-1-0:*" OriginalFileName="iCACLS.EXE" OR Image="*\\icacls.exe"
+CommandLine="*/deny*" CommandLine="*\*S-1-1-0:*" OriginalFileName="iCACLS.EXE" OR Image="*\\icacls.exe"

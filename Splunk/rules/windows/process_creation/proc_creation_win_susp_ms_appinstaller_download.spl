@@ -9,4 +9,4 @@ MITRE Tactic: Execution
 Tags: attack.execution, attack.stealth, attack.t1218
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_ms_appinstaller_download.yml
 ```
-CommandLine="*ms-appinstaller://*source=*" CommandLine="*http*"
+CommandLine="*ms-appinstaller://?source=*" CommandLine="*http*"
