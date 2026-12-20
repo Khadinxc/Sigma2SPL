@@ -10,4 +10,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/builtin/wm
  False Positives:
    - Unknown (data set is too small; further testing needed)
 ```
-(EventID=5861 "ActiveScriptEventConsumer" OR "CommandLineEventConsumer" OR "CommandLineTemplate") OR EventID=5859 NOT (PossibleCause="Permanent" Provider="SCM Event Provider" Query="select * from MSFT_SCMEventLogEvent" User="S-1-5-32-544")
+(EventID=5861 "ActiveScriptEventConsumer" OR "CommandLineEventConsumer" OR "CommandLineTemplate") OR EventID=5859 NOT (PossibleCause="Permanent" Provider="SCM Event Provider" Query="select \* from MSFT_SCMEventLogEvent" User="S-1-5-32-544")

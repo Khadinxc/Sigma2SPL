@@ -1,11 +1,16 @@
 ```
-Title: Apache Segmentation Fault
+Title: Apache Worker Child Segmentation Fault
 Author: Florian Roth (Nextron Systems)
 Date: 2017-02-28
 Level: high
-Description: Detects a segmentation fault error message caused by a crashing apache worker process
-MITRE Tactic: Impact
-Tags: attack.impact, attack.t1499.004
+Description: Detects an Apache worker process crashing with a segmentation fault. While this can
+ indicate a legitimate PHP or Apache module crash, it has also been observed as the only
+ visible artifact during exploitation of memory corruption vulnerabilities such as
+ CVE-2026-109618/9 (php2shell), where no corresponding PHP error log entry is written.
+MITRE Tactic: Initial Access
+Tags: attack.initial-access, attack.impact, attack.t1190, attack.t1499.004, cve.2026-109618, cve.2026-109619
 Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/web/product/apache/web_apache_segfault.yml
+ False Positives:
+   - Legitimate PHP or Apache module crashes unrelated to exploitation (e.g. PHP extension bugs)
 ```
-"exit signal Segmentation Fault"
+"exit signal Segmentation fault"
