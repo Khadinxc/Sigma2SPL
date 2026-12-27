@@ -1,0 +1,14 @@
+```
+Title: Suspicious Web Server Child Process - Linux
+Author: Florian Roth (Nextron Systems), Nasreddine Bencherchali (Nextron Systems)
+Date: 2021-10-15
+Level: high
+Description: Detects suspicious child processes spawned by web server processes.
+ This may indicate webshell activity or successful remote code execution (RCE) via exploitation of a public-facing application.
+MITRE Tactic: Initial Access
+Tags: attack.initial-access, attack.persistence, attack.t1190, attack.t1505.003
+Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml
+ False Positives:
+   - Web applications that invoke Linux command line tools
+```
+ParentImage IN ("*/apache", "*/apache2", "*/caddy", "*/frankenphp", "*/gunicorn", "*/httpd", "*/lighttpd", "*/nginx", "*/node", "*/nodejs", "*/passenger", "*/php", "*/php-cgi", "*/php-fpm", "*/bin/rr", "*/tomcat", "*/unicorn", "*/unit", "*/uwsgi") OR (ParentCommandLine IN ("*tomcat*", "*websphere*") ParentImage="*/java") Image IN ("*/bin/cat", "*/bin/crontab", "*/uname", "*/curl", "*/hostname", "*/ifconfig", "*/ip", "*/iptables", "*/netstat", "*/pwd", "*/route", "*/wget", "*/whoami", "*/perl", "*/ruby") OR Image="*/python*" OR (CommandLine IN ("*-c id*", "*-c \"id*", "*;id*", "*cat /etc/*", "*crontab*", "*curl *", "*hostname*", "*id;*", "*id\"*", "*ifconfig*", "*iptables*", "*perl*", "*python*", "*ruby*", "*uname*", "*wget *", "*whoami*") Image IN ("*/ash", "*/bash", "*/busybox", "*/csh", "*/dash", "*/ksh", "*/sh", "*/tcsh", "*/zsh")) NOT (CommandLine="*ip neigh show*" ParentImage="*/node")
