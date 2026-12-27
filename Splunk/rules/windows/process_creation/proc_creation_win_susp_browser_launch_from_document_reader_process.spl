@@ -10,4 +10,4 @@ Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_cr
  False Positives:
    - Unlikely in most cases, further investigation should be done in the commandline of the browser process to determine the context of the URL accessed.
 ```
-CommandLine="*http*" Image IN ("*\\brave.exe", "*\\chrome.exe", "*\\firefox.exe", "*\\msedge.exe", "*\\opera.exe", "*\\maxthon.exe", "*\\seamonkey.exe", "*\\vivaldi.exe") ParentImage IN ("*Acrobat Reader*", "*Microsoft Office*", "*PDF Reader*") NOT CommandLine="*https://go.microsoft.com/fwlink/*" NOT (CommandLine IN ("*http://ad.foxitsoftware.com/adlog.php**", "*https://globe-map.foxitservice.com/go.php*do=redirect*"))
+CommandLine="*http*" Image IN ("*\\brave.exe", "*\\chrome.exe", "*\\firefox.exe", "*\\msedge.exe", "*\\opera.exe", "*\\maxthon.exe", "*\\seamonkey.exe", "*\\vivaldi.exe") ParentImage IN ("*Acrobat Reader*", "*Microsoft Office*", "*PDF Reader*") NOT CommandLine="*https://go.microsoft.com/fwlink/*" NOT (CommandLine IN ("*http://ad.foxitsoftware.com/adlog.php?*", "*https://globe-map.foxitservice.com/go.php?do=redirect*"))

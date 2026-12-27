@@ -1,0 +1,11 @@
+```
+Title: Suspicious Web Server Child Process Scripting Utility Enumeration
+Author: Cian Heasley, Florian Roth (Nextron Systems)
+Date: 2020-07-22
+Level: high
+Description: Detects processes spawned from web servers (PHP, Tomcat, IIS, etc.) that perform reconnaissance looking for the existence of popular scripting tools (perl, python, wget) on the system via the help commands
+MITRE Tactic: Initial Access
+Tags: attack.initial-access, attack.persistence, attack.discovery, attack.t1190, attack.t1505.003, attack.t1518
+Reference: https://github.com/SigmaHQ/sigma/blob/master/rules/windows/process_creation/proc_creation_win_susp_webserver_child_process_scripting_enum.yml
+```
+(ParentImage IN ("*-tomcat-*", "*\\tomcat*") ParentImage IN ("*\\java.exe", "*\\javaw.exe")) OR (CommandLine IN ("*CATALINA_HOME*", "*catalina.jar*") ParentImage IN ("*\\java.exe", "*\\javaw.exe")) OR ParentImage IN ("*\\ArcSOC.exe", "*\\apache.exe", "*\\apache2.exe", "*\\caddy.exe", "*\\frankenphp.exe", "*\\httpd.exe", "*\\iisexpress.exe", "*\\lighttpd.exe", "*\\nginx.exe", "*\\php-cgi.exe", "*\\php-fpm.exe", "*\\php-win.exe", "*\\php.exe", "*\\phpdbg.exe", "*\\roadrunner.exe", "*\\tomcat.exe", "*\\tomcat10.exe", "*\\tomcat9.exe", "*\\unit.exe", "*\\w3wp.exe", "*\\ws_tomcatservice.exe") CommandLine IN ("*perl --help*", "*perl -h*", "*python --help*", "*python -h*", "*python3 --help*", "*python3 -h*", "*wget --help*")
